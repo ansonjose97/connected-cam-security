@@ -26,7 +26,7 @@ cmake -B build && cmake --build build
 ./build/cam_security
 ```
 
-Expected output:
+Expected output: 
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
