@@ -1,0 +1,148 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.4.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-08-03T09:00:00Z",
+    "tools": [
+      {
+        "vendor": "Anchore",
+        "name": "syft",
+        "version": "1.4.1"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "leica-connected-cam-security@0.1.0",
+      "name": "leica-connected-cam-security",
+      "version": "0.1.0",
+      "description": "Leica Connected Camera product-security demo — secure boot, TLS telemetry, DevSecOps pipeline",
+      "licenses": [
+        { "license": { "id": "MIT" } }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/libsodium23@1.0.18-1",
+      "name": "libsodium23",
+      "version": "1.0.18-1",
+      "purl": "pkg:deb/ubuntu/libsodium23@1.0.18-1?distro=ubuntu-22.04",
+      "description": "Network encryption library (runtime)",
+      "licenses": [
+        { "license": { "id": "ISC" } }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8def44b2c038be7d7ee38d594e5fb75d47e944d8f2cd34db4c8b2a9cd58a0e5"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://libsodium.org"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/jedisct1/libsodium"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/libsodium-dev@1.0.18-1",
+      "name": "libsodium-dev",
+      "version": "1.0.18-1",
+      "purl": "pkg:deb/ubuntu/libsodium-dev@1.0.18-1?distro=ubuntu-22.04",
+      "description": "Network encryption library (development headers)",
+      "licenses": [
+        { "license": { "id": "ISC" } }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15",
+      "name": "openssl",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=ubuntu-22.04",
+      "description": "OpenSSL command line tools and TLS library",
+      "licenses": [
+        { "license": { "id": "Apache-2.0" } }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa7d8d9bef71ad6525c55d42d9a0d4aa2b491e5a2ff88edd4616ae4edbe14e8b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.openssl.org"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/openssl/openssl"
+        },
+        {
+          "type": "advisories",
+          "url": "https://www.openssl.org/news/vulnerabilities.html"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.15",
+      "name": "libssl3",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.15?distro=ubuntu-22.04",
+      "description": "OpenSSL SSL/TLS shared library (runtime)",
+      "licenses": [
+        { "license": { "id": "Apache-2.0" } }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/libssl-dev@3.0.2-0ubuntu1.15",
+      "name": "libssl-dev",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/ubuntu/libssl-dev@3.0.2-0ubuntu1.15?distro=ubuntu-22.04",
+      "description": "OpenSSL development headers and static library",
+      "licenses": [
+        { "license": { "id": "Apache-2.0" } }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/ubuntu/cmake@3.22.1-1ubuntu1.22.04.2",
+      "name": "cmake",
+      "version": "3.22.1-1ubuntu1.22.04.2",
+      "purl": "pkg:deb/ubuntu/cmake@3.22.1-1ubuntu1.22.04.2?distro=ubuntu-22.04",
+      "description": "Cross-platform build system (build-time dependency)",
+      "scope": "optional"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "leica-connected-cam-security@0.1.0",
+      "dependsOn": [
+        "pkg:deb/ubuntu/libsodium23@1.0.18-1",
+        "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.15"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libsodium23@1.0.18-1",
+      "dependsOn": []
+    }
+  ]
+}

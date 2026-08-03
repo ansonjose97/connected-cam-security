@@ -1,0 +1,17 @@
+# grype configuration — suppression list for findings triaged as not reachable.
+# Each entry MUST have a `reason` referencing the ticket in VULNERABILITY_TRIAGE.md.
+# This file is committed alongside the triage doc so CI can apply suppressions
+# consistently without requiring --ignore flags on the command line.
+
+ignore:
+  - vulnerability: CVE-2023-5363
+    reason: >
+      Not reachable in this codebase. EVP cipher IV manipulation API is not
+      used; all TLS is via SSL_CTX/TLS 1.3 AEAD. Ticket: CAM-SEC-042.
+    namespace: nvd
+
+  - vulnerability: CVE-2024-0727
+    reason: >
+      Not reachable. PKCS12 parsing is not performed; certs are loaded via
+      PEM only (SSL_CTX_use_certificate_file). Ticket: CAM-SEC-043.
+    namespace: nvd

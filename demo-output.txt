@@ -1,0 +1,99 @@
+[SECURE_BOOT] verify: signature mismatch — rejecting firmware
+[SECURE_BOOT] verify: NULL parameter
+[SECURE_BOOT] verify: empty firmware
+[SECURE_BOOT] verify: fw_len=1048577 exceeds FW_MAX_SIZE=1048576
+[TELEMETRY] Warning: CA cert 'certs/ca.pem' not found (using system store or running in demo mode)
+[TELEMETRY] Warning: client cert not loaded (demo mode)
+[TELEMETRY] Warning: client key not loaded (demo mode)
+[TELEMETRY] Warning: key/cert mismatch (demo mode)
+[TELEMETRY] publish: payload too large (513 bytes, max 512)
+[VALIDATION] Unknown command: 'DELETE_ALL' (not in allowlist)
+[VALIDATION] Non-printable byte at offset 36: 0x00
+[VALIDATION] Non-printable byte at offset 32: 0x00
+[VALIDATION] Non-printable byte at offset 11: 0x01
+[VALIDATION] Empty message
+[VALIDATION] fw_version: trailing garbage in '1.2.3extra'
+[VALIDATION] fw_version: bad format '1.2' (expected MAJOR.MINOR.PATCH)
+[VALIDATION] fw_version: component out of range (1.4294967295.0)
+[VALIDATION] fw_version: component out of range (999.0.0)
+╔══════════════════════════════════════════════════════════════╗
+║  Leica Connected Camera — Product Security Demo              ║
+║  CRA / IEC 62443 / ETSI EN 303 645                          ║
+╚══════════════════════════════════════════════════════════════╝
+
+[MAIN] libsodium 1.0.18 initialised
+
+╔══════════════════════════════════════════════════════════════╗
+║  DEMO 1: Secure Boot  [ETSI EN 303 645 cl.5.6 / CRA Req.1(e)]║
+╚══════════════════════════════════════════════════════════════╝
+
+[BOOT] Step 1: Generate Ed25519 keypair (manufacture-time only)
+  Public key (pk)   : 13ce9a89f21a3bf1749e65a24b194f26... (32 bytes total)
+  (Secret key held in secure element — not shown)
+
+[BOOT] Step 2: Sign firmware image (offline release process)
+  Firmware size: 36 bytes
+  Signature (sig)   : 0cead30728cde8a3f20a2e9829e2f59c... (64 bytes total)
+
+[BOOT] Step 3: Bootloader verifies signature before execution
+  [PASS] Signature VALID => firmware accepted, booting...
+
+[BOOT] Step 4: Tamper simulation (single byte flip at offset 4)
+  [PASS] Tamper DETECTED (BAD_SIGNATURE) => boot correctly halted
+
+[BOOT] Step 5: Edge-case robustness checks
+  NULL fw_data  => NULL_PARAM (expected ERR_NULL_PARAM)
+  fw_len=0      => FW_EMPTY (expected ERR_FW_EMPTY)
+  fw_len>max    => FW_TOO_LARGE (expected ERR_FW_TOO_LARGE)
+
+╔══════════════════════════════════════════════════════════════╗
+║  DEMO 2: TLS-secured MQTT  [ETSI EN 303 645 cl.5.5.4 / CRA Req.1(f)]║
+╚══════════════════════════════════════════════════════════════╝
+
+[TELEMETRY] Initialising TLS context...
+[TELEMETRY] TLS 1.3 context initialised
+[TELEMETRY]   Broker  : mqtt.leica-cloud.example.com:8883
+[TELEMETRY]   Ciphers : TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
+[TELEMETRY]   Verify  : peer certificate mandatory
+[TELEMETRY]   mTLS    : enabled
+
+[TELEMETRY] Serialising status payload...
+  Serialized 128 bytes
+
+[TELEMETRY] Publishing status...
+[TELEMETRY] [MOCK PUBLISH]
+[TELEMETRY]   Topic        : leica/cam/status
+[TELEMETRY]   Payload len  : 128 bytes (limit=512)
+[TELEMETRY]   Payload      : {"device_id":"LEICA-M11-0042","battery_pct":87,"wifi_rssi_dbm":-62,"fw_version":"0x01020003","sync_active":true,"uptime_s":3600}
+[TELEMETRY]   Channel      : TLS 1.3 / MQTT over port 8883
+
+[TELEMETRY] Oversized payload test (should be rejected)...
+  Result: REJECTED (expected REJECTED)
+[TELEMETRY] TLS context freed
+
+╔══════════════════════════════════════════════════════════════╗
+║  DEMO 3: Input Validation  [ETSI EN 303 645 cl.5.6 / IEC 62443 SR 3.5]║
+╚══════════════════════════════════════════════════════════════╝
+
+Test case                                      Parse layer      App layer (device_id)
+---------                                      -----------      --------------------
+Valid SYNC_START                               ACCEPTED         ACCEPTED
+Valid STATUS_REQUEST (no params)               ACCEPTED         N/A
+Valid FW_UPDATE                                ACCEPTED         N/A
+Unknown command (deny-by-default)              REJECTED         N/A
+Path traversal in device-ID                    REJECTED         N/A
+Shell metachar injection (;)                   REJECTED         N/A
+Non-printable / control chars                  REJECTED         N/A
+Empty message                                  REJECTED         N/A
+
+[VALIDATION] Firmware version string tests:
+  1.2.3              => VALID
+  0.0.0              => VALID
+  99.99.9999         => VALID
+  1.2.3extra         => INVALID
+  1.2                => INVALID
+  1.-1.0             => INVALID
+  999.0.0            => INVALID
+
+[MAIN] All demos complete.
+

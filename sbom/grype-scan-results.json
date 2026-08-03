@@ -1,0 +1,110 @@
+{
+  "_note": "SAMPLE output — regenerate with: grype sbom:sbom/sbom.cdx.json --output json --file sbom/grype-scan-results.json",
+  "matches": [
+    {
+      "vulnerability": {
+        "id": "CVE-2023-5363",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-5363",
+        "severity": "High",
+        "cvss": [
+          {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            }
+          }
+        ],
+        "description": "Issue summary: A bug has been identified in the processing of key and initialisation vector (IV) lengths. This can lead to potential truncation or overruns during the initial setup of some symmetric ciphers.",
+        "fix": {
+          "versions": ["3.0.12", "3.1.4", "3.2.0"],
+          "state": "fixed"
+        }
+      },
+      "matchDetails": [
+        {
+          "type": "exact-indirect-match",
+          "found": {
+            "versionConstraint": "< 3.0.12 || >= 3.1.0, < 3.1.4"
+          }
+        }
+      ],
+      "artifact": {
+        "name": "openssl",
+        "version": "3.0.2-0ubuntu1.15",
+        "type": "deb",
+        "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=ubuntu-22.04"
+      },
+      "_triage": {
+        "assessed_by": "security-team",
+        "date": "2026-08-03",
+        "exploitable_in_this_context": false,
+        "rationale": "CVE-2023-5363 affects EVP cipher IV handling — our code uses TLS 1.3 AEAD ciphers (AES-256-GCM, ChaCha20-Poly1305) via the SSL_CTX API, not direct EVP cipher calls with IV manipulation. The vulnerable code path is not reachable.",
+        "decision": "Accept risk — not reachable. Upgrade to openssl 3.0.12 in next dependency refresh (sprint +2).",
+        "cvss_exploitability_in_context": 0.0,
+        "ticket": "CAM-SEC-042"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2024-0727",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-0727",
+        "severity": "Medium",
+        "cvss": [
+          {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 5.5,
+              "exploitabilityScore": 1.8,
+              "impactScore": 3.6
+            }
+          }
+        ],
+        "description": "Issue summary: Processing a maliciously formatted PKCS12 file may lead OpenSSL to crash leading to a potential Denial of Service attack.",
+        "fix": {
+          "versions": ["3.0.13", "3.1.5", "3.2.1"],
+          "state": "fixed"
+        }
+      },
+      "matchDetails": [
+        {
+          "type": "exact-indirect-match",
+          "found": {
+            "versionConstraint": "< 3.0.13 || >= 3.1.0, < 3.1.5"
+          }
+        }
+      ],
+      "artifact": {
+        "name": "libssl3",
+        "version": "3.0.2-0ubuntu1.15",
+        "type": "deb",
+        "purl": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.15?distro=ubuntu-22.04"
+      },
+      "_triage": {
+        "assessed_by": "security-team",
+        "date": "2026-08-03",
+        "exploitable_in_this_context": false,
+        "rationale": "PKCS12 parsing is not used in this codebase. The device firmware does not load or parse PKCS12 bundles — cert loading uses PEM via SSL_CTX_use_certificate_file. Not reachable.",
+        "decision": "Accept risk for current release. Track in next OpenSSL upgrade.",
+        "cvss_exploitability_in_context": 0.0,
+        "ticket": "CAM-SEC-043"
+      }
+    }
+  ],
+  "source": {
+    "type": "sbom",
+    "target": "sbom/sbom.cdx.json"
+  },
+  "distro": {
+    "name": "ubuntu",
+    "version": "22.04",
+    "idLike": "debian"
+  },
+  "descriptor": {
+    "name": "grype",
+    "version": "v0.74.7"
+  }
+}
